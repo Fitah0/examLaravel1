@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: garage-app
+    container_name: garage-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: garage-db
+    restart: always
+    environment:
+      POSTGRES_DB: garage_db
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: fitahiana
+    ports:
+      - "5433:5432" # On utilise 5433 sur ton PC pour éviter les conflits si tu as déjà Postgres
